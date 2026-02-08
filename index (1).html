@@ -1,0 +1,284 @@
+echo "# gamesatcrone67" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/gamesatcrone/gamesatcrone67.git
+git push -u origin main
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAZORTEC GAMES | Liquid Archive</title>
+  <link rel="icon" type="image/png" href="https://cdn1.iconfinder.com/data/icons/google-new-logos-1/32/gmail_new_logo-512.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --p: #00f2ff;
+      --s: #7000ff;
+      --accent: #ff007a;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+
+    body, html {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: #000; color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden;
+    }
+
+    /* --- LIQUID WALLPAPER --- */
+    .wallpaper-container {
+      position: fixed; inset: 0; z-index: -2;
+      background: #050505; overflow: hidden;
+    }
+
+    .blob {
+      position: absolute; width: 850px; height: 850px;
+      background: linear-gradient(45deg, var(--p), var(--s));
+      filter: blur(90px); border-radius: 50%; opacity: 0.3;
+      animation: move 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+    }
+
+    .blob-2 {
+      background: linear-gradient(45deg, var(--s), var(--accent));
+      width: 700px; height: 700px; right: -150px; top: -150px;
+      animation-duration: 25s; animation-delay: -4s;
+    }
+
+    .blob-3 {
+      background: linear-gradient(45deg, #00ff88, var(--p));
+      width: 750px; height: 750px; left: -250px; bottom: -250px;
+      animation-duration: 18s; animation-delay: -8s;
+    }
+
+    @keyframes move {
+      from { transform: translate(-15%, -15%) rotate(0deg); }
+      to { transform: translate(25%, 25%) rotate(360deg); }
+    }
+
+    /* --- GLASS UI --- */
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(45px) saturate(160%);
+      -webkit-backdrop-filter: blur(45px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+    }
+
+    .view { display: none; padding: 120px 20px 60px; min-height: 100vh; width: 100%; }
+    .view.active { display: flex; flex-direction: column; align-items: center; }
+
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 20px; display: flex; justify-content: center;
+    }
+
+    .btn-ios {
+      background: #fff; color: #000; border: none;
+      padding: 18px 50px; border-radius: 100px;
+      font-weight: 800; cursor: pointer; transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+      font-size: 18px;
+    }
+    .btn-ios:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(255,255,255,0.4); }
+
+    /* --- SEARCH & FILTERS --- */
+    .search-container {
+      width: 100%; max-width: 600px; margin-bottom: 25px;
+    }
+    .search-bar {
+      width: 100%; padding: 18px 30px; border-radius: 20px;
+      background: var(--glass); border: 1px solid var(--border);
+      color: #fff; font-size: 16px; font-weight: 600;
+      transition: 0.3s; backdrop-filter: blur(10px);
+    }
+    .search-bar:focus { border-color: var(--p); background: rgba(255,255,255,0.12); }
+
+    .cat-row {
+      display: flex; gap: 12px; margin-bottom: 40px;
+      overflow-x: auto; width: 100%; max-width: 1100px; padding: 10px;
+      scrollbar-width: none;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
+
+    .cat-tag {
+      padding: 12px 28px; border-radius: 50px; background: var(--glass);
+      border: 1px solid var(--border); cursor: pointer; white-space: nowrap;
+      font-size: 14px; font-weight: 700; transition: 0.3s;
+    }
+    .cat-tag.active { background: #fff; color: #000; transform: scale(1.05); }
+
+    /* --- GRID --- */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px; width: 100%; max-width: 1200px; padding-bottom: 100px;
+    }
+    .game-card {
+      aspect-ratio: 1/1.15; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 25px; cursor: pointer;
+      transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+    .game-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.15); border-color: #fff; }
+    .game-card span { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--p); }
+    .game-card h4 { margin: 8px 0 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
+
+    #player { position: fixed; inset: 0; background: #000; z-index: 2000; display: none; }
+    iframe { width: 100%; height: 100%; border: none; }
+
+    .close-btn {
+      position: fixed; top: 30px; right: 30px; z-index: 2001;
+      background: #fff; color: #000; border: none; font-weight: 900;
+      width: 45px; height: 45px; border-radius: 50%; cursor: pointer;
+    }
+
+    .panic-btn {
+      position: fixed; bottom: 30px; left: 30px; z-index: 1500;
+      background: #ff3b30; color: #fff; border: none; padding: 12px 25px;
+      border-radius: 15px; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wallpaper-container">
+  <div class="blob"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<header>
+  <div class="glass-panel" style="padding: 12px 35px;">
+    <span style="font-weight: 800; letter-spacing: -1.5px; font-size: 22px;">RAZORTEC <span style="color:var(--p)">GAMES</span></span>
+  </div>
+</header>
+
+<div id="home-view" class="view active">
+  <h1 style="font-size: clamp(55px, 12vw, 130px); font-weight: 800; letter-spacing: -6px; text-align: center; line-height: 0.9; margin: 0;">RAZORTEC<br>GAMES.</h1>
+  <p style="opacity: 0.7; margin: 30px 0 50px; text-align: center; font-weight: 600; letter-spacing: 2px;">V17.0 LIQUID INTERFACE</p>
+  <button class="btn-ios" onclick="showDash()">START PLAYING</button>
+</div>
+
+<div id="dash-view" class="view">
+  <div class="search-container">
+    <input type="text" id="gameSearch" class="search-bar" placeholder="Search for a game..." oninput="handleSearch()">
+  </div>
+
+  <div class="cat-row" id="cat-filters">
+    <div class="cat-tag active" onclick="filterGames('All', this)">All Games</div>
+    <div class="cat-tag" onclick="filterGames('Multiplayer', this)">Multiplayer</div>
+    <div class="cat-tag" onclick="filterGames('Action', this)">Action</div>
+    <div class="cat-tag" onclick="filterGames('Minecraft', this)">Minecraft</div>
+    <div class="cat-tag" onclick="filterGames('Roblox', this)">Roblox</div>
+    <div class="cat-tag" onclick="filterGames('Retro', this)">Retro</div>
+    <div class="cat-tag" onclick="filterGames('IO', this)">.IO</div>
+    <div class="cat-tag" onclick="filterGames('FNF', this)">FNF</div>
+  </div>
+  <div class="grid" id="game-grid"></div>
+</div>
+
+<div id="player">
+  <button class="close-btn" onclick="closeGame()">✕</button>
+  <div id="mount" style="width:100%; height:100%;"></div>
+</div>
+
+<button class="panic-btn" onclick="location.replace('https://classroom.google.com')">PANIC EXIT</button>
+
+<script>
+  const games = [
+    { name: "Mobile Game Loader", url: "https://nowgg.lol/apps/frogiee1/69420/custom-thingy-loader.html", cat: "Action" },
+    { name: "Slope", url: "https://mathadventure1.github.io/slope/slope/index.html", cat: "Action" },
+    { name: "Eaglercraft 1.5.2", url: "https://sd592g.github.io/zj684od4lfg/", cat: "Minecraft" },
+    { name: "Eaglercraft 1.8.8", url: "https://resent4-0.vercel.app/", cat: "Minecraft" },
+    { name: "Eaglercraft 1.20", url: "https://dfs3rzq44v6as.cloudfront.net/?frame=fullscreen/#/lessons/964c4358-60a7-4121-908e-63f6ae6e5ef0", cat: "Minecraft" },
+    { name: "Minecraft Servers", url: "https://mcraft.fun/", cat: "Minecraft" },
+    { name: "Roblox (EasyFun)", url: "https://www.easyfun.gg/games/roblox.html", cat: "Roblox" },
+    { name: "Roblox (Dashboard)", url: "https://dashboard-cq4z.onrender.com/?ng_ifp_partner=skool", cat: "Roblox" },
+    { name: "Roblox (Cafe)", url: "https://html.cafe/x8bcb5934", cat: "Roblox" },
+    { name: "Run 3", url: "https://lekug.github.io/tn6pS9dCf37xAhkJv/", cat: "Action" },
+    { name: "OVO", url: "https://www.hoodamath.com/mobile/games/ovo/game.html?nocheckorient=1", cat: "Action" },
+    { name: "Pixel Gun 3D", url: "https://games.crazygames.com/en_US/pixel-gun-3d/index.html", cat: "Multiplayer" },
+    { name: "Rooftop Snipers", url: "https://rooftop-snipers.github.io/file/", cat: "Multiplayer" },
+    { name: "Stickman Hook", url: "https://mountain658.github.io/g/stickmanhook/index.html", cat: "Action" },
+    { name: "8 Ball Pool", url: "https://foony.com/games/8-ball-pool-online-billiards", cat: "Multiplayer" },
+    { name: "Gulper.io", url: "https://gulper.io/", cat: "IO" },
+    { name: "Skribbl.io", url: "https://skribbl.io/", cat: "IO" },
+    { name: "Paper.io 2", url: "https://mountain658.github.io/g/paperio2/paperio2.html", cat: "IO" },
+    { name: "Voxiom.io", url: "https://voxiom.io/", cat: "IO" },
+    { name: "Ninja.io", url: "https://ninja.io/", cat: "IO" },
+    { name: "Mope.io", url: "https://mope.io/", cat: "IO" },
+    { name: "Zombs.io", url: "https://zombs.io/", cat: "IO" },
+    { name: "Warbot.io", url: "https://warbot.io/", cat: "IO" },
+    { name: "Diep.io", url: "https://diep.io/", cat: "IO" },
+    { name: "Kour.io", url: "https://kour.io/", cat: "IO" },
+    { name: "Bloxd.io", url: "https://bloxd.io/", cat: "IO" },
+    { name: "Subway Surfers", url: "https://dddavit.github.io/subway/", cat: "Action" },
+    { name: "Drive Mad", url: "https://ubg365.github.io/drive-mad/play.html", cat: "Action" },
+    { name: "BitLife", url: "https://ubg365.github.io/bitlife-life-simulator/play.html", cat: "Action" },
+    { name: "Shell Shockers", url: "https://shellshock.io/", cat: "Multiplayer" },
+    { name: "Super Mario 64", url: "https://downloads.retrostic.com/play.php?console_slug=n64&rom_url=https://downloads.retrostic.com/roms/Super%20Mario%2064%20%28U%29%20%5B%21%5D.zip", cat: "Retro" },
+    { name: "Doom", url: "https://arcader.com/roms/doom.html", cat: "Retro" },
+    { name: "Pac Man", url: "https://downloads.retrostic.com/play.php?console_slug=mame&rom_url=https://downloads.retrostic.com/roms/pacman.zip", cat: "Retro" },
+    { name: "1v1.lol", url: "https://sz-games.github.io/Games-2/lol/", cat: "Multiplayer" },
+    { name: "Retro Bowl", url: "https://loserboysonyt.github.io/", cat: "Action" },
+    { name: "Stumble Guys", url: "https://www.stumbleguys.com/play", cat: "Multiplayer" },
+    { name: "FNF (Updated)", url: "https://game.fnfhub.net/24400/", cat: "FNF" },
+    { name: "FNF Indie Cross", url: "https://w8.snokido.com/games/html5/friday-night-funkin/indiecross29/index6.html", cat: "FNF" },
+    { name: "Infinite Craft", url: "https://infinite-craft.com/", cat: "Action" },
+    { name: "Tomb of the Mask", url: "https://mountain658.github.io/g/tombofthemask/index.html", cat: "Action" }
+  ];
+
+  let currentFilter = 'All';
+
+  function showDash() {
+    document.getElementById('home-view').classList.remove('active');
+    document.getElementById('dash-view').classList.add('active');
+    renderGrid();
+  }
+
+  function handleSearch() {
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const query = document.getElementById('gameSearch').value.toLowerCase();
+    const grid = document.getElementById('game-grid');
+    grid.innerHTML = '';
+
+    const filtered = games.filter(g => {
+      const matchesSearch = g.name.toLowerCase().includes(query);
+      const matchesCat = currentFilter === 'All' || g.cat === currentFilter;
+      return matchesSearch && matchesCat;
+    });
+
+    filtered.forEach(game => {
+      const card = document.createElement('div');
+      card.className = 'game-card glass-panel';
+      card.innerHTML = `<span>${game.cat}</span><h4>${game.name}</h4>`;
+      card.onclick = () => {
+        document.getElementById('player').style.display = 'block';
+        document.getElementById('mount').innerHTML = `<iframe src="${game.url}"></iframe>`;
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  function filterGames(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.cat-tag').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid();
+  }
+
+  function closeGame() {
+    document.getElementById('player').style.display = 'none';
+    document.getElementById('mount').innerHTML = '';
+  }
+</script>
+</body>
+</html>
